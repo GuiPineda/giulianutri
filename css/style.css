@@ -141,6 +141,47 @@ img {
     color: var(--primary-color);
 }
 
+.btn-instagram {
+    background-color: transparent;
+    border-color: #E1306C;
+    color: #E1306C;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+}
+
+.btn-instagram i {
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+}
+
+.btn-instagram:hover {
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    border-color: transparent;
+    color: var(--white);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(225, 48, 108, 0.25);
+}
+
+.btn-instagram:hover i {
+    transform: scale(1.15);
+}
+
+.about-cta-group {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+@media (max-width: 768px) {
+    .about-cta-group {
+        justify-content: center;
+    }
+}
+
 .section-title {
     text-align: center;
     margin-bottom: 60px;
