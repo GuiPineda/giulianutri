@@ -668,8 +668,46 @@ img {
 }
 
 .plan-img {
+    position: relative;
     height: 200px;
     overflow: hidden;
+}
+
+.plan-badge-exterior {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    background: rgba(19, 57, 34, 0.88);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(212, 163, 115, 0.45);
+    color: var(--white);
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: all 0.3s ease;
+}
+
+.plan-badge-exterior i {
+    color: var(--accent-color);
+    font-size: 0.88rem;
+}
+
+.plan-badge-exterior:hover {
+    background: var(--primary-color);
+    border-color: var(--accent-color);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
 }
 
 .plan-img img {
