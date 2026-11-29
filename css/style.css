@@ -143,28 +143,31 @@ img {
 
 .btn-instagram {
     background-color: transparent;
-    border-color: #E1306C;
-    color: #E1306C;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 12px 28px;
+    gap: 10px;
+    padding: 12px 30px;
+    font-weight: 700;
 }
 
 .btn-instagram i {
-    font-size: 1.2rem;
-    transition: transform 0.3s ease;
+    font-size: 1.25rem;
+    color: var(--primary-color);
+    transition: transform 0.3s ease, color 0.3s ease;
 }
 
 .btn-instagram:hover {
-    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-    border-color: transparent;
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
     color: var(--white);
     transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(225, 48, 108, 0.25);
+    box-shadow: var(--shadow-md);
 }
 
 .btn-instagram:hover i {
+    color: var(--white);
     transform: scale(1.15);
 }
 
