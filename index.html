@@ -618,6 +618,7 @@
 
                 newNextBtn.addEventListener('click', () => {
                     const card = testimonialsGrid.querySelector('.testimonial-card');
+                    if (!card) return;
                     const gap = window.innerWidth < 768 ? 15 : 30; // Matches CSS
                     const scrollAmount = card.offsetWidth + gap;
                     const maxScroll = testimonialsGrid.scrollWidth - testimonialsGrid.clientWidth;
@@ -631,6 +632,7 @@
 
                 newPrevBtn.addEventListener('click', () => {
                     const card = testimonialsGrid.querySelector('.testimonial-card');
+                    if (!card) return;
                     const gap = window.innerWidth < 768 ? 15 : 30; // Matches CSS
                     const scrollAmount = card.offsetWidth + gap;
 
@@ -643,7 +645,16 @@
             }
         };
 
-        // Don't call it immediately, let Google Reviews JS handle it for atomic loading.
+        // Fallback de segurança na página: garante visibilidade mesmo com adblockers ou sem internet
+        setTimeout(() => {
+            const grid = document.getElementById('testimonialsGrid');
+            if (grid && !grid.classList.contains('ready')) {
+                grid.classList.add('ready');
+                if (typeof window.initTestimonialsCarousel === 'function') {
+                    window.initTestimonialsCarousel();
+                }
+            }
+        }, 2000);
 
         // Google Conversion Code (Inline for simplicity in new template)
         function gtag_report_conversion(url) {

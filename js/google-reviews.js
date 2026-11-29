@@ -1,75 +1,131 @@
 /**
  * Google Reviews Integration for Giulia Celli
  * Author: Antigravity AI
- * Date: 2026-04-09
+ * Date: 2026-11-29
  */
 
 const GOOGLE_CONFIG = {
     apiKey: 'AIzaSyCu4fy7DW8mnfseR6x1R5BX3CIo9j6ZXho',
     placeId: 'ChIJ99Gn-2yLxZQR3OiF7PViSSU', // Place ID for Nutricionista Giulia Celli
-    maxReviews: 5
+    maxReviews: 5,
+    timeoutMs: 2500 // Fallback safety timer
 };
 
-async function initGoogleReviews() {
-    const script = document.createElement('script');
-    script.src = `https://maps.googleapis.com/maps/api/js?key=${GOOGLE_CONFIG.apiKey}&libraries=places&callback=loadReviews`;
-    script.async = true;
-    script.defer = true;
-    document.head.appendChild(script);
+let hasRenderedReviews = false;
+let fallbackTimer = null;
+
+// Fallback universal: exibe os depoimentos fixos + card Ver Mais
+function fallbackTestimonials() {
+    if (hasRenderedReviews) return;
+    hasRenderedReviews = true;
+
+    if (fallbackTimer) clearTimeout(fallbackTimer);
+
+    const testimonialsGrid = document.getElementById('testimonialsGrid');
+    if (!testimonialsGrid) return;
+
+    // Garante que o card "Ver Mais" seja adicionado ao final
+    if (!testimonialsGrid.querySelector('.google-see-more')) {
+        const seeMoreCard = createSeeMoreCard();
+        testimonialsGrid.appendChild(seeMoreCard);
+    }
+
+    if (typeof window.initTestimonialsCarousel === 'function') {
+        window.initTestimonialsCarousel();
+    }
+    testimonialsGrid.classList.add('ready');
+}
+
+// Google Maps Auth Failure Handler (disparado pelo Google quando dá erro de chave/referer)
+window.gm_authFailure = function () {
+    console.warn('Google Maps Auth Error (Referer/Chave). Ativando fallback.');
+    fallbackTestimonials();
+};
+
+function initGoogleReviews() {
+    const testimonialsGrid = document.getElementById('testimonialsGrid');
+    if (!testimonialsGrid) return;
+
+    // Timeout de segurança: se a API do Google demorar ou falhar, ativa fallback
+    fallbackTimer = setTimeout(() => {
+        console.warn('Google Reviews timeout excedido. Exibindo depoimentos fixos.');
+        fallbackTestimonials();
+    }, GOOGLE_CONFIG.timeoutMs);
+
+    try {
+        const script = document.createElement('script');
+        script.src = `https://maps.googleapis.com/maps/api/js?key=${GOOGLE_CONFIG.apiKey}&libraries=places&callback=loadReviews`;
+        script.async = true;
+        script.defer = true;
+        script.onerror = () => {
+            console.warn('Falha ao carregar script do Google Maps. Ativando fallback.');
+            fallbackTestimonials();
+        };
+        document.head.appendChild(script);
+    } catch (e) {
+        console.error('Erro ao injetar script do Google:', e);
+        fallbackTestimonials();
+    }
 }
 
 window.loadReviews = function () {
     const testimonialsGrid = document.getElementById('testimonialsGrid');
-    if (!testimonialsGrid) return;
+    if (!testimonialsGrid || hasRenderedReviews) return;
 
-    const service = new google.maps.places.PlacesService(document.createElement('div'));
-
-    service.getDetails({
-        placeId: GOOGLE_CONFIG.placeId,
-        fields: ['reviews', 'user_ratings_total', 'rating']
-    }, (place, status) => {
-        let googleCards = [];
-        const fixedCards = Array.from(testimonialsGrid.querySelectorAll('.testimonial-card:not(.google-review)'));
-
-        try {
-            if (status === google.maps.places.PlacesServiceStatus.OK && place.reviews) {
-                // 1. Filtrar: Apenas 5 estrelas e que possuem texto
-                const filteredReviews = place.reviews.filter(r => r.rating === 5 && r.text && r.text.trim().length > 0);
-                // 2. Criar os elementos dos cards do Google
-                googleCards = filteredReviews.slice(0, GOOGLE_CONFIG.maxReviews).map(review => createReviewCard(review));
-                console.log(`Sucesso: ${googleCards.length} avaliações do Google obtidas.`);
-            } else {
-                console.warn('Falha ao buscar avaliações do Google:', status, '. Usando apenas fixos.');
-            }
-        } catch (error) {
-            console.error('Erro ao processar avaliações:', error);
-        } finally {
-            // 3. Unir todos os cards disponíveis
-            const mainCards = [...fixedCards, ...googleCards];
-
-            // 4. Embaralhar a lista (Fisher-Yates) se houver cartões
-            if (mainCards.length > 0) {
-                for (let i = mainCards.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    [mainCards[i], mainCards[j]] = [mainCards[j], mainCards[i]];
-                }
-            }
-
-            // 5. Criar card "Ver Mais" permanente
-            const seeMoreCard = createSeeMoreCard();
-
-            // 6. Limpar o container e reinserir (Fixos/Google embaralhados + Ver Mais no fim)
-            testimonialsGrid.innerHTML = '';
-            mainCards.forEach(card => testimonialsGrid.appendChild(card));
-            testimonialsGrid.appendChild(seeMoreCard);
-
-            // 7. Inicializar carrossel e mostrar grid
-            if (typeof window.initTestimonialsCarousel === 'function') {
-                window.initTestimonialsCarousel();
-            }
-            testimonialsGrid.classList.add('ready');
+    try {
+        if (!window.google || !google.maps || !google.maps.places) {
+            fallbackTestimonials();
+            return;
         }
-    });
+
+        const service = new google.maps.places.PlacesService(document.createElement('div'));
+
+        service.getDetails({
+            placeId: GOOGLE_CONFIG.placeId,
+            fields: ['reviews', 'user_ratings_total', 'rating']
+        }, (place, status) => {
+            if (hasRenderedReviews) return;
+
+            let googleCards = [];
+            const fixedCards = Array.from(testimonialsGrid.querySelectorAll('.testimonial-card:not(.google-review):not(.google-see-more)'));
+
+            try {
+                if (status === google.maps.places.PlacesServiceStatus.OK && place && place.reviews) {
+                    const filteredReviews = place.reviews.filter(r => r.rating === 5 && r.text && r.text.trim().length > 0);
+                    googleCards = filteredReviews.slice(0, GOOGLE_CONFIG.maxReviews).map(review => createReviewCard(review));
+                }
+            } catch (error) {
+                console.error('Erro ao processar avaliações:', error);
+            } finally {
+                hasRenderedReviews = true;
+                if (fallbackTimer) clearTimeout(fallbackTimer);
+
+                const mainCards = [...fixedCards, ...googleCards];
+
+                // Embaralha fixos e google
+                if (mainCards.length > 0) {
+                    for (let i = mainCards.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [mainCards[i], mainCards[j]] = [mainCards[j], mainCards[i]];
+                    }
+                }
+
+                const seeMoreCard = createSeeMoreCard();
+
+                testimonialsGrid.innerHTML = '';
+                mainCards.forEach(card => testimonialsGrid.appendChild(card));
+                testimonialsGrid.appendChild(seeMoreCard);
+
+                if (typeof window.initTestimonialsCarousel === 'function') {
+                    window.initTestimonialsCarousel();
+                }
+                testimonialsGrid.classList.add('ready');
+            }
+        });
+    } catch (err) {
+        console.error('Erro na chamada PlacesService:', err);
+        fallbackTestimonials();
+    }
 };
 
 function createReviewCard(review) {
@@ -133,7 +189,7 @@ function createReviewCard(review) {
 function createSeeMoreCard() {
     const card = document.createElement('div');
     card.className = 'testimonial-card google-see-more';
-    
+
     card.innerHTML = `
         <i class="fa fa-google"></i>
         <h4>Gostou?</h4>
@@ -159,4 +215,8 @@ function timeSince(date) {
     return "recentemente";
 }
 
-document.addEventListener('DOMContentLoaded', initGoogleReviews);
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initGoogleReviews);
+} else {
+    initGoogleReviews();
+}
