@@ -319,59 +319,150 @@ img {
     }
 }
 
-/* Stats Bar (Impact & Social Proof) */
+/* Stats Bar (Impact & Social Proof - Premium Nutrition Style) */
 .stats-bar {
-    background-color: var(--primary-color);
+    background: linear-gradient(135deg, #133922 0%, #1A4D2E 50%, #205534 100%);
     color: var(--white);
-    padding: 30px 0;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    padding: 55px 0;
     position: relative;
     z-index: 2;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.stats-bar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 200%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, rgba(212, 163, 115, 0.08) 0%, transparent 70%);
+    pointer-events: none;
 }
 
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-    text-align: center;
+    gap: 24px;
 }
 
-.stat-item {
+.stat-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 18px;
+    padding: 32px 20px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 10px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease, border-color 0.4s ease, background 0.4s ease;
 }
 
-.stat-item h3 {
-    font-size: 2.2rem;
+/* Scroll Animation Trigger */
+.stats-bar.visible .stat-card {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.165, 0.84, 0.44, 1), border-color 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+}
+
+.stats-bar.visible .stat-card:nth-child(1) { transition-delay: 0.05s; }
+.stats-bar.visible .stat-card:nth-child(2) { transition-delay: 0.15s; }
+.stats-bar.visible .stat-card:nth-child(3) { transition-delay: 0.25s; }
+.stats-bar.visible .stat-card:nth-child(4) { transition-delay: 0.35s; }
+
+.stat-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(212, 163, 115, 0.5);
+    box-shadow: 0 20px 35px rgba(0, 0, 0, 0.25);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.stat-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(212, 163, 115, 0.18);
+    color: var(--accent-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    margin-bottom: 16px;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.stat-card:hover .stat-icon {
+    transform: scale(1.12);
+    background: rgba(212, 163, 115, 0.28);
+}
+
+.stat-value {
+    font-family: var(--font-primary);
+    font-size: 2.3rem;
     font-weight: 700;
     color: var(--white);
-    margin-bottom: 5px;
-    font-family: var(--font-primary);
+    margin-bottom: 8px;
+    line-height: 1.1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
 }
 
-.stat-item p {
+.stat-value.text-highlight {
+    font-size: 1.45rem;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    min-height: 2.5rem;
+    display: flex;
+    align-items: center;
+}
+
+.stat-stars {
+    font-size: 1.05rem;
+    color: #ffc107;
+    margin-left: 6px;
+    letter-spacing: 1px;
+}
+
+.stat-label {
     font-size: 0.95rem;
-    color: rgba(255, 255, 255, 0.9);
+    color: rgba(255, 255, 255, 0.88);
     margin: 0;
     font-weight: 400;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.2px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 991px) {
     .stats-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 15px;
+        gap: 20px;
     }
-
-    .stat-item h3 {
-        font-size: 1.7rem;
+    .stat-value {
+        font-size: 2rem;
     }
+    .stat-value.text-highlight {
+        font-size: 1.3rem;
+    }
+}
 
-    .stat-item p {
-        font-size: 0.85rem;
+@media (max-width: 480px) {
+    .stats-bar {
+        padding: 40px 0;
+    }
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    .stat-card {
+        padding: 24px 16px;
     }
 }
 

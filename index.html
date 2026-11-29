@@ -160,24 +160,52 @@
     </header>
 
     <!-- Impact Stats Bar -->
-    <section class="stats-bar">
+    <section class="stats-bar" id="statsSection">
         <div class="container">
             <div class="stats-grid">
-                <div class="stat-item">
-                    <h3>+200</h3>
-                    <p>Pacientes Atendidos</p>
+                <!-- Card 1: Pacientes -->
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fa fa-users"></i>
+                    </div>
+                    <div class="stat-value">
+                        <span class="stat-prefix">+</span><span class="stat-counter" data-target="200">0</span>
+                    </div>
+                    <p class="stat-label">Vidas Transformadas</p>
                 </div>
-                <div class="stat-item">
-                    <h3>Brasil e Exterior</h3>
-                    <p>Consultas 100% Online</p>
+
+                <!-- Card 2: Alcance Global -->
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fa fa-globe"></i>
+                    </div>
+                    <div class="stat-value text-highlight">
+                        <span>Brasil & Exterior</span>
+                    </div>
+                    <p class="stat-label">Consultas 100% Online</p>
                 </div>
-                <div class="stat-item">
-                    <h3>5.0 ★</h3>
-                    <p>Avaliações no Google</p>
+
+                <!-- Card 3: Google Reviews -->
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fa fa-star"></i>
+                    </div>
+                    <div class="stat-value">
+                        <span class="stat-counter" data-target="5.0" data-decimals="1">0.0</span>
+                        <span class="stat-stars">★★★★★</span>
+                    </div>
+                    <p class="stat-label">Avaliações no Google</p>
                 </div>
-                <div class="stat-item">
-                    <h3>100%</h3>
-                    <p>Planos Personalizados</p>
+
+                <!-- Card 4: Planos Personalizados -->
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fa fa-heartbeat"></i>
+                    </div>
+                    <div class="stat-value">
+                        <span class="stat-counter" data-target="100">0</span><span class="stat-suffix">%</span>
+                    </div>
+                    <p class="stat-label">Planos Sem Dietas Restritivas</p>
                 </div>
             </div>
         </div>
@@ -733,6 +761,62 @@
                 }
             });
         });
+
+        // Animação dinâmica dos contadores de impacto ao rolar a página
+        function initStatsAnimation() {
+            const statsSection = document.getElementById('statsSection');
+            if (!statsSection) return;
+
+            let animated = false;
+
+            const startCounting = () => {
+                if (animated) return;
+                animated = true;
+                statsSection.classList.add('visible');
+
+                const counters = statsSection.querySelectorAll('.stat-counter');
+                counters.forEach(counter => {
+                    const target = parseFloat(counter.getAttribute('data-target'));
+                    const decimals = parseInt(counter.getAttribute('data-decimals') || '0', 10);
+                    const duration = 1800;
+                    const startTime = performance.now();
+
+                    function updateNumber(currentTime) {
+                        const elapsed = currentTime - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+                        const easeOutProgress = 1 - Math.pow(1 - progress, 3);
+                        const currentVal = easeOutProgress * target;
+
+                        counter.textContent = currentVal.toFixed(decimals);
+
+                        if (progress < 1) {
+                            requestAnimationFrame(updateNumber);
+                        } else {
+                            counter.textContent = target.toFixed(decimals);
+                        }
+                    }
+
+                    requestAnimationFrame(updateNumber);
+                });
+            };
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            startCounting();
+                            observer.unobserve(statsSection);
+                        }
+                    });
+                }, { threshold: 0.2 });
+
+                observer.observe(statsSection);
+            } else {
+                startCounting();
+            }
+        }
+
+        initStatsAnimation();
     </script>
 </body>
 
