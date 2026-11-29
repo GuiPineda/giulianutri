@@ -1,0 +1,250 @@
+/* ===================================================
+   Artigo & Landing Page: Consulta Nutricional no Exterior
+   Giulia Celli Nutricionista
+   =================================================== */
+
+.article-hero {
+    background: linear-gradient(135deg, rgba(19, 57, 34, 0.95) 0%, rgba(26, 77, 46, 0.9) 100%), url('../images/hero-bg2.jpg') center/cover no-repeat;
+    color: var(--white);
+    padding: 130px 0 70px;
+    text-align: center;
+    position: relative;
+}
+
+.article-hero .badge-global {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(212, 163, 115, 0.2);
+    border: 1px solid rgba(212, 163, 115, 0.4);
+    color: var(--accent-color);
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.article-hero h1 {
+    font-size: 2.8rem;
+    line-height: 1.25;
+    color: var(--white);
+    max-width: 900px;
+    margin: 0 auto 20px;
+    font-family: var(--font-heading);
+}
+
+.article-hero .lead-text {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 760px;
+    margin: 0 auto 30px;
+    line-height: 1.6;
+}
+
+.article-author-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.article-author-bar img {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-color);
+    object-fit: cover;
+}
+
+.article-container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+.article-content {
+    font-size: 1.12rem;
+    line-height: 1.85;
+    color: var(--text-dark);
+}
+
+.article-content h2 {
+    font-size: 2rem;
+    color: var(--primary-color);
+    font-family: var(--font-heading);
+    margin: 45px 0 20px;
+    line-height: 1.3;
+}
+
+.article-content h3 {
+    font-size: 1.4rem;
+    color: var(--secondary-color);
+    margin: 30px 0 15px;
+}
+
+.article-content p {
+    margin-bottom: 22px;
+}
+
+.article-content ul {
+    margin: 0 0 25px 20px;
+    padding: 0;
+}
+
+.article-content ul li {
+    margin-bottom: 12px;
+    line-height: 1.65;
+}
+
+/* Callout Box */
+.highlight-box {
+    background-color: #f1f7f2;
+    border-left: 4px solid var(--primary-color);
+    padding: 24px 28px;
+    border-radius: 0 12px 12px 0;
+    margin: 35px 0;
+}
+
+.highlight-box p {
+    margin: 0;
+    font-size: 1.08rem;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* Steps Cards Grid */
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin: 35px 0;
+}
+
+.step-card {
+    background: var(--surface-color);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 16px;
+    padding: 25px 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    transition: transform 0.3s ease;
+}
+
+.step-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+}
+
+.step-card h4 {
+    font-size: 1.15rem;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+}
+
+.step-card p {
+    font-size: 0.98rem;
+    color: var(--text-dark);
+    margin: 0;
+    line-height: 1.55;
+}
+
+/* CTA Card */
+.article-cta-box {
+    background: linear-gradient(135deg, #1A4D2E 0%, #133922 100%);
+    color: var(--white);
+    border-radius: 20px;
+    padding: 45px 35px;
+    text-align: center;
+    margin: 55px 0;
+    box-shadow: 0 15px 35px rgba(26, 77, 46, 0.2);
+}
+
+.article-cta-box h3 {
+    color: var(--white);
+    font-size: 2rem;
+    margin-bottom: 15px;
+    font-family: var(--font-heading);
+}
+
+.article-cta-box p {
+    font-size: 1.15rem;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 620px;
+    margin: 0 auto 30px;
+}
+
+.article-cta-box .btn-whatsapp-cta {
+    background-color: #25d366;
+    color: #fff;
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.35);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.article-cta-box .btn-whatsapp-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(37, 211, 102, 0.45);
+    background-color: #20ba59;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .article-hero {
+        padding: 100px 0 50px;
+    }
+
+    .article-hero h1 {
+        font-size: 2rem;
+    }
+
+    .article-hero .lead-text {
+        font-size: 1.05rem;
+    }
+
+    .article-container {
+        padding: 40px 18px;
+    }
+
+    .article-content h2 {
+        font-size: 1.6rem;
+    }
+
+    .steps-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .article-cta-box {
+        padding: 35px 20px;
+    }
+
+    .article-cta-box h3 {
+        font-size: 1.6rem;
+    }
+}
