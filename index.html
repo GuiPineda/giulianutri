@@ -219,7 +219,7 @@
                         <i class="fa fa-users"></i>
                     </div>
                     <div class="stat-value">
-                        <span class="stat-prefix">+</span><span class="stat-counter" data-target="1000">0</span>
+                        <span class="stat-prefix">+</span><span class="stat-counter" data-target="1000">1.000</span>
                     </div>
                     <p class="stat-label">Vidas Transformadas</p>
                 </div>
@@ -243,7 +243,7 @@
                         <i class="fa fa-star"></i>
                     </div>
                     <div class="stat-value">
-                        <span class="stat-counter" data-target="5.0" data-decimals="1">0.0</span>
+                        <span class="stat-counter" data-target="5.0" data-decimals="1">5.0</span>
                         <span class="stat-stars">★★★★★</span>
                     </div>
                     <p class="stat-label">Avaliações no Google <i class="fa fa-external-link"></i></p>
@@ -255,7 +255,7 @@
                         <i class="fa fa-heartbeat"></i>
                     </div>
                     <div class="stat-value">
-                        <span class="stat-counter" data-target="100">0</span><span class="stat-suffix">%</span>
+                        <span class="stat-counter" data-target="100">100</span><span class="stat-suffix">%</span>
                     </div>
                     <p class="stat-label">Planos Sem Dietas Restritivas</p>
                 </div>
@@ -1018,10 +1018,16 @@
             });
         });
 
-        // Animação dinâmica dos contadores de impacto ao rolar a página
+        // Progressive-enhancement counter animation (real values exist in static HTML for SEO)
         function initStatsAnimation() {
             const statsSection = document.getElementById('statsSection');
             if (!statsSection) return;
+
+            // Respect reduced-motion preference by keeping static HTML values visible immediately
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                statsSection.classList.add('visible');
+                return;
+            }
 
             let animated = false;
 
