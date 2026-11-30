@@ -428,6 +428,34 @@ img {
     background: rgba(255, 255, 255, 0.1);
 }
 
+.stat-card.stat-card-clickable {
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+}
+
+.stat-card.stat-card-clickable:hover {
+    border-color: rgba(212, 163, 115, 0.75);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.stat-card.stat-card-clickable .stat-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.stat-card.stat-card-clickable .stat-label i.fa-external-link {
+    font-size: 0.75rem;
+    opacity: 0.75;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.stat-card.stat-card-clickable:hover .stat-label i.fa-external-link {
+    opacity: 1;
+    transform: translate(2px, -2px);
+}
+
 .stat-icon {
     width: 52px;
     height: 52px;
