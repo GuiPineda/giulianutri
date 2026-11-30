@@ -50,7 +50,7 @@
     <link href="css/font-awesome.min.css" rel="stylesheet" />
 
     <!-- Custom Styles -->
-    <link href="css/style.css?v=20261130" rel="stylesheet" />
+    <link href="css/style.css?v=20261130-2" rel="stylesheet" />
 
     <!-- Google Tag (Original) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1Z4XPC4R22"></script>
@@ -554,7 +554,7 @@
                                     <i class="fa fa-heartbeat"></i>
                                 </div>
                                 <div class="article-card-meta-group">
-                                    <span class="article-category-pill">Emagrecimento Saudável</span>
+                                    <span class="article-category-pill">Emagrecimento</span>
                                     <span class="article-read-time"><i class="fa fa-clock-o"></i> 4 min de leitura</span>
                                 </div>
                             </div>
@@ -567,7 +567,70 @@
                         </div>
                     </article>
 
-                    <!-- Artigo 3: Brasileiros no Exterior -->
+                    <!-- Artigo 3: Pode Comer Doce -->
+                    <article class="article-preview-card">
+                        <div class="article-card-body">
+                            <div class="article-card-top">
+                                <div class="article-icon-box">
+                                    <i class="fa fa-heart-o"></i>
+                                </div>
+                                <div class="article-card-meta-group">
+                                    <span class="article-category-pill">Dia a Dia na Dieta</span>
+                                    <span class="article-read-time"><i class="fa fa-clock-o"></i> 4 min de leitura</span>
+                                </div>
+                            </div>
+                            <h3>Pode Comer Doce no Processo de Emagrecimento?</h3>
+                            <p>Descubra como encaixar o doce que você gosta na rotina sem impacto negativo nos resultados, com guia prático de sugestões e suporte direto no WhatsApp.</p>
+                            <a href="pode-comer-doce-no-emagrecimento.html" class="article-card-link">
+                                <span>Ler Artigo Completo</span>
+                                <i class="fa fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Artigo 4: Peso Alimento Cru ou Cozido -->
+                    <article class="article-preview-card">
+                        <div class="article-card-body">
+                            <div class="article-card-top">
+                                <div class="article-icon-box">
+                                    <i class="fa fa-balance-scale"></i>
+                                </div>
+                                <div class="article-card-meta-group">
+                                    <span class="article-category-pill">Dia a Dia na Dieta</span>
+                                    <span class="article-read-time"><i class="fa fa-clock-o"></i> 4 min de leitura</span>
+                                </div>
+                            </div>
+                            <h3>Quanto Pesar do Alimento Cru para Chegar à Quantidade Cozida do Plano?</h3>
+                            <p>Veja quais alimentos ganham peso no cozimento (arroz, macarrão, batata) e quais perdem peso (frango, carne, peixe) para cozinhar na medida certa sem desperdício.</p>
+                            <a href="peso-alimento-cru-ou-cozido-na-dieta.html" class="article-card-link">
+                                <span>Ler Artigo Completo</span>
+                                <i class="fa fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Artigo 5: Refeição Livre -->
+                    <article class="article-preview-card">
+                        <div class="article-card-body">
+                            <div class="article-card-top">
+                                <div class="article-icon-box">
+                                    <i class="fa fa-cutlery"></i>
+                                </div>
+                                <div class="article-card-meta-group">
+                                    <span class="article-category-pill">Dia a Dia na Dieta</span>
+                                    <span class="article-read-time"><i class="fa fa-clock-o"></i> 4 min de leitura</span>
+                                </div>
+                            </div>
+                            <h3>Refeição Livre na Dieta: Como Aproveitar Sem Culpa e Sem Travar Resultados</h3>
+                            <p>Sair com a família, amigos ou pedir delivery faz parte da vida. Entenda por que a refeição livre não precisa ter dia fixo e o que fazer no dia seguinte.</p>
+                            <a href="refeicao-livre-na-dieta-como-fazer.html" class="article-card-link">
+                                <span>Ler Artigo Completo</span>
+                                <i class="fa fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Artigo 6: Brasileiros no Exterior -->
                     <article class="article-preview-card">
                         <div class="article-card-body">
                             <div class="article-card-top">
@@ -589,7 +652,7 @@
                     </article>
                 </div>
 
-                <!-- Mobile & Tablet Carousel Controls -->
+                <!-- Carousel Controls -->
                 <div class="articles-carousel-controls" aria-label="Navegação de artigos">
                     <button type="button" class="articles-nav-btn" id="articlesPrevBtn" aria-label="Artigo anterior">
                         <i class="fa fa-chevron-left"></i>
@@ -598,10 +661,19 @@
                         <button type="button" class="article-dot active" data-index="0" aria-label="Ir para artigo 1"></button>
                         <button type="button" class="article-dot" data-index="1" aria-label="Ir para artigo 2"></button>
                         <button type="button" class="article-dot" data-index="2" aria-label="Ir para artigo 3"></button>
+                        <button type="button" class="article-dot" data-index="3" aria-label="Ir para artigo 4"></button>
                     </div>
                     <button type="button" class="articles-nav-btn" id="articlesNextBtn" aria-label="Próximo artigo">
                         <i class="fa fa-chevron-right"></i>
                     </button>
+                </div>
+
+                <!-- View All Articles Button -->
+                <div class="articles-view-all-wrapper">
+                    <a href="artigos.html" class="btn-view-all-articles">
+                        <span>Ver todos os artigos</span>
+                        <i class="fa fa-arrow-right"></i>
+                    </a>
                 </div>
             </div>
         </section>
@@ -973,7 +1045,7 @@
 
         initStatsAnimation();
 
-        // Mobile & Tablet Carousel for Articles Section
+        // Responsive Carousel for Articles Section (Desktop 3-up, Mobile/Tablet 1-up)
         function initArticlesCarousel() {
             const track = document.getElementById('articlesTrack');
             const prevBtn = document.getElementById('articlesPrevBtn');
@@ -983,11 +1055,37 @@
             if (!track || !dotsContainer) return;
 
             const cards = Array.from(track.querySelectorAll('.article-preview-card'));
-            const dots = Array.from(dotsContainer.querySelectorAll('.article-dot'));
             if (!cards.length) return;
 
+            let stops = [];
+            let dots = [];
             let currentIndex = 0;
             let scrollRaf = null;
+            let isProgrammaticScroll = false;
+            let scrollUnlockTimer = null;
+
+            // Compute exact scroll stop positions based on current viewport width
+            const computeStops = () => {
+                const isDesktop = window.innerWidth > 992;
+                const visibleCount = isDesktop ? 3 : 1;
+                const stopCount = Math.max(1, cards.length - visibleCount + 1);
+                const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+                const firstOffset = cards[0].offsetLeft;
+
+                const nextStops = [];
+                for (let i = 0; i < stopCount; i++) {
+                    if (isDesktop) {
+                        const pos = i === stopCount - 1
+                            ? maxScroll
+                            : Math.min(Math.max(0, cards[i].offsetLeft - firstOffset), maxScroll);
+                        nextStops.push(pos);
+                    } else {
+                        const centered = cards[i].offsetLeft - (track.clientWidth - cards[i].clientWidth) / 2;
+                        nextStops.push(Math.min(Math.max(0, centered), maxScroll));
+                    }
+                }
+                return nextStops;
+            };
 
             const updateActiveDot = (index) => {
                 currentIndex = index;
@@ -996,46 +1094,60 @@
                 });
             };
 
-            const scrollToCard = (index) => {
-                const clampedIndex = (index + cards.length) % cards.length;
-                const targetCard = cards[clampedIndex];
-                if (!targetCard) return;
+            const scrollToStop = (index) => {
+                if (!stops.length) return;
+                const wrappedIndex = ((index % stops.length) + stops.length) % stops.length;
 
-                // Center target card inside the scrollable track
-                const targetLeft = targetCard.offsetLeft - (track.clientWidth - targetCard.clientWidth) / 2;
+                isProgrammaticScroll = true;
+                clearTimeout(scrollUnlockTimer);
+                scrollUnlockTimer = setTimeout(() => {
+                    isProgrammaticScroll = false;
+                }, 450);
+
                 track.scrollTo({
-                    left: Math.max(0, targetLeft),
+                    left: stops[wrappedIndex],
                     behavior: 'smooth'
                 });
-                updateActiveDot(clampedIndex);
+                updateActiveDot(wrappedIndex);
+            };
+
+            // Rebuild pagination dots whenever breakpoint/stop count changes
+            const rebuildCarousel = () => {
+                stops = computeStops();
+                if (currentIndex >= stops.length) {
+                    currentIndex = stops.length - 1;
+                }
+
+                dotsContainer.innerHTML = '';
+                dots = stops.map((_, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'article-dot' + (idx === currentIndex ? ' active' : '');
+                    btn.setAttribute('aria-label', `Ir para página ${idx + 1} dos artigos`);
+                    btn.addEventListener('click', () => scrollToStop(idx));
+                    dotsContainer.appendChild(btn);
+                    return btn;
+                });
             };
 
             if (prevBtn) {
-                prevBtn.addEventListener('click', () => scrollToCard(currentIndex - 1));
+                prevBtn.addEventListener('click', () => scrollToStop(currentIndex - 1));
             }
 
             if (nextBtn) {
-                nextBtn.addEventListener('click', () => scrollToCard(currentIndex + 1));
+                nextBtn.addEventListener('click', () => scrollToStop(currentIndex + 1));
             }
 
-            dots.forEach((dot) => {
-                dot.addEventListener('click', () => {
-                    const idx = parseInt(dot.getAttribute('data-index') || '0', 10);
-                    scrollToCard(idx);
-                });
-            });
-
-            // Sync active dot with native touch scroll using requestAnimationFrame
+            // Sync active dot with manual swipe/scroll using exact stop positions
             track.addEventListener('scroll', () => {
-                if (scrollRaf) return;
+                if (isProgrammaticScroll || scrollRaf) return;
                 scrollRaf = requestAnimationFrame(() => {
-                    const trackCenter = track.scrollLeft + track.clientWidth / 2;
+                    const currentScroll = track.scrollLeft;
                     let closestIdx = 0;
                     let minDistance = Infinity;
 
-                    cards.forEach((card, idx) => {
-                        const cardCenter = card.offsetLeft + card.clientWidth / 2;
-                        const distance = Math.abs(trackCenter - cardCenter);
+                    stops.forEach((stopPos, idx) => {
+                        const distance = Math.abs(currentScroll - stopPos);
                         if (distance < minDistance) {
                             minDistance = distance;
                             closestIdx = idx;
@@ -1048,6 +1160,14 @@
                     scrollRaf = null;
                 });
             }, { passive: true });
+
+            let resizeTimer = null;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(rebuildCarousel, 150);
+            });
+
+            rebuildCarousel();
         }
 
         initArticlesCarousel();
