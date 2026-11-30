@@ -50,7 +50,7 @@
     <link href="css/font-awesome.min.css" rel="stylesheet" />
 
     <!-- Custom Styles -->
-    <link href="css/style.css?v=20261130-2" rel="stylesheet" />
+    <link href="css/style.css?v=20261130-3" rel="stylesheet" />
 
     <!-- Google Tag (Original) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1Z4XPC4R22"></script>
@@ -322,18 +322,21 @@
                         <h2>Sobre <span>Mim</span></h2>
                         <p>Olá! Sou Giulia Celli, nutricionista formada pela Universidade de Sorocaba. Dedico minha
                             carreira a transformar vidas através do poder da alimentação.</p>
-                        <p>Com uma profunda paixão por promover saúde e bem-estar, reconheço o impacto significativo que
-                            uma nutrição adequada tem em todos os aspectos da vida de uma pessoa. Minha abordagem é
-                            centrada em você, compreendendo suas necessidades únicas, objetivos e desafios.</p>
-                        <p>Acredito firmemente que cada indivíduo é único e, portanto, merece um plano de nutrição
-                            totalmente personalizado. Entendo que a jornada para alcançar o equilíbrio nutricional é tão
-                            importante quanto o destino. Por isso, me comprometo a estar ao seu lado, oferecendo
-                            orientação personalizada, suporte contínuo e soluções práticas que se encaixam
-                            no seu dia a dia.</p>
+                        <div class="about-more-text" id="aboutMoreText">
+                            <p>Com uma profunda paixão por promover saúde e bem-estar, reconheço o impacto significativo que
+                                uma nutrição adequada tem em todos os aspectos da vida de uma pessoa. Minha abordagem é
+                                centrada em você, compreendendo suas necessidades únicas, objetivos e desafios.</p>
+                            <p>Acredito firmemente que cada indivíduo é único e, portanto, merece um plano de nutrição
+                                totalmente personalizado. Entendo que a jornada para alcançar o equilíbrio nutricional é tão
+                                importante quanto o destino. Por isso, me comprometo a estar ao seu lado, oferecendo
+                                orientação personalizada, suporte contínuo e soluções práticas que se encaixam
+                                no seu dia a dia.</p>
+                        </div>
+                        <button type="button" class="about-toggle-btn" id="aboutToggleBtn" aria-expanded="false" aria-controls="aboutMoreText">
+                            <span>Saiba mais</span>
+                            <i class="fa fa-chevron-down"></i>
+                        </button>
                         <div class="about-cta-group">
-                            <a href="javascript:void(0);"
-                                onclick="contactWhatsApp('Olá! Gostaria de mais informações sobre seu trabalho.');"
-                                class="btn btn-primary">Saiba Mais</a>
                             <a href="https://www.instagram.com/giuliacellinutri/" target="_blank"
                                 rel="noopener noreferrer" class="btn btn-instagram" title="Ver Instagram Oficial">
                                 <i class="fa fa-instagram"></i> @giuliacellinutri
@@ -350,22 +353,39 @@
         <section id="plans" class="plans">
             <div class="container">
                 <div class="section-title">
+                    <span class="plans-subtitle-pill"><i class="fa fa-leaf"></i> Modalidades</span>
                     <h2>Formas de Atendimento</h2>
                     <p>Escolha a modalidade que melhor se adapta à sua rotina.</p>
                 </div>
 
-                <div class="plans-grid">
+                <!-- Mobile Segmented Plan Tabs (Visible only on <= 768px) -->
+                <div class="plans-mobile-tabs" id="plansMobileTabs" role="tablist" aria-label="Escolher forma de atendimento">
+                    <button type="button" class="plan-tab-btn active" data-plan="0" role="tab" aria-selected="true">
+                        <i class="fa fa-laptop"></i> Online
+                    </button>
+                    <button type="button" class="plan-tab-btn" data-plan="1" role="tab" aria-selected="false">
+                        <i class="fa fa-map-marker"></i> Presencial
+                    </button>
+                    <button type="button" class="plan-tab-btn" data-plan="2" role="tab" aria-selected="false">
+                        <i class="fa fa-briefcase"></i> Outros
+                    </button>
+                </div>
+
+                <div class="plans-grid" id="plansGrid">
                     <!-- Plan 1 -->
-                    <div class="plan-card">
+                    <div class="plan-card active-mobile" data-plan-index="0">
                         <div class="plan-img">
                             <a href="nutricionista-brasileiros-no-exterior.html" class="plan-badge-exterior" title="Clique para ver o guia completo de atendimento no exterior">
-                                <i class="fa fa-globe"></i> Brasil & Exterior
+                                <i class="fa fa-globe"></i> Brasil &amp; Exterior
                             </a>
-                            <img src="images/giu-computador.jpg" alt="Consulta Online" loading="lazy">
+                            <img src="images/giu-presencial.jpg" alt="Consulta Online" loading="lazy">
                         </div>
                         <div class="plan-content">
-                            <h3>Consulta Online</h3>
-                            <ul>
+                            <div class="plan-header">
+                                <span class="plan-eyebrow"><i class="fa fa-video-camera"></i> Videoconferência</span>
+                                <h3>Consulta Online</h3>
+                            </div>
+                            <ul class="plan-features-list">
                                 <li>Possui 45min de duração.</li>
                                 <li>Anamnese nutricional detalhada.</li>
                                 <li>Elaboração do plano alimentar personalizado.</li>
@@ -379,19 +399,26 @@
                             </ul>
                             <a href="javascript:void(0);"
                                 onclick="contactWhatsApp('Olá! Gostaria de agendar uma consulta online.');"
-                                class="btn btn-primary">Agendar
-                                Online</a>
+                                class="btn btn-primary plan-cta-btn">
+                                <i class="fa fa-whatsapp"></i> Agendar Online
+                            </a>
                         </div>
                     </div>
 
                     <!-- Plan 2 -->
-                    <div class="plan-card">
+                    <div class="plan-card plan-card-featured" data-plan-index="1">
                         <div class="plan-img">
-                            <img src="images/giu-presencial.jpg" alt="Consulta Presencial" loading="lazy">
+                            <span class="plan-badge-location">
+                                <i class="fa fa-map-marker"></i> Sorocaba / SP
+                            </span>
+                            <img src="images/giu-computador.jpg" alt="Consulta Presencial" loading="lazy">
                         </div>
                         <div class="plan-content">
-                            <h3>Consulta Presencial</h3>
-                            <ul>
+                            <div class="plan-header">
+                                <span class="plan-eyebrow"><i class="fa fa-building-o"></i> Consultório</span>
+                                <h3>Consulta Presencial</h3>
+                            </div>
+                            <ul class="plan-features-list">
                                 <li>Possui 1 hora de duração.</li>
                                 <li>Anamnese nutricional.</li>
                                 <li>Avaliação Antropométrica. (medidas corporais)</li>
@@ -405,19 +432,26 @@
                             </ul>
                             <a href="javascript:void(0);"
                                 onclick="contactWhatsApp('Olá! Gostaria de agendar uma consulta presencial.');"
-                                class="btn btn-primary">Agendar
-                                Presencial</a>
+                                class="btn btn-primary plan-cta-btn">
+                                <i class="fa fa-whatsapp"></i> Agendar Presencial
+                            </a>
                         </div>
                     </div>
 
                     <!-- Plan 3 -->
-                    <div class="plan-card">
+                    <div class="plan-card" data-plan-index="2">
                         <div class="plan-img">
+                            <span class="plan-badge-location">
+                                <i class="fa fa-briefcase"></i> Empresas &amp; Eventos
+                            </span>
                             <img src="images/giu-servicos.jpg" alt="Outros Serviços" loading="lazy">
                         </div>
                         <div class="plan-content">
-                            <h3>Outros Serviços</h3>
-                            <ul>
+                            <div class="plan-header">
+                                <span class="plan-eyebrow"><i class="fa fa-star-o"></i> Corporativo &amp; Projetos</span>
+                                <h3>Outros Serviços</h3>
+                            </div>
+                            <ul class="plan-features-list">
                                 <li>Adequação de empresas e restaurantes às normas da vigilância sanitária.</li>
                                 <li>Consultoria online.</li>
                                 <li>Consultoria para unidades de alimentação.</li>
@@ -428,10 +462,9 @@
                                 <li>Realização de avaliação física (não inclui consulta nutricional).</li>
                                 <li>Workshops e palestras educativas.</li>
                             </ul>
-                            <a href="https://giulianutri.com/auditoria" class="btn btn-primary">
-                                Saiba Mais
+                            <a href="https://giulianutri.com/auditoria" class="btn btn-primary plan-cta-btn plan-cta-secondary">
+                                Saiba Mais <i class="fa fa-arrow-right"></i>
                             </a>
-
                         </div>
                     </div>
                 </div>
@@ -1171,6 +1204,70 @@
         }
 
         initArticlesCarousel();
+
+        // Mobile Segmented Tabs for Plans Section (<= 768px)
+        function initPlansMobileTabs() {
+            const tabsContainer = document.getElementById('plansMobileTabs');
+            const plansGrid = document.getElementById('plansGrid');
+            if (!tabsContainer || !plansGrid) return;
+
+            const tabButtons = Array.from(tabsContainer.querySelectorAll('.plan-tab-btn'));
+            const planCards = Array.from(plansGrid.querySelectorAll('.plan-card'));
+            if (!tabButtons.length || !planCards.length) return;
+
+            tabButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const targetIndex = btn.getAttribute('data-plan');
+
+                    tabButtons.forEach((b) => {
+                        const isActive = b === btn;
+                        b.classList.toggle('active', isActive);
+                        b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                    });
+
+                    planCards.forEach((card) => {
+                        const isMatch = card.getAttribute('data-plan-index') === targetIndex;
+                        card.classList.toggle('active-mobile', isMatch);
+                    });
+                });
+            });
+        }
+
+        initPlansMobileTabs();
+
+        // Mobile Read-More Toggle for About Section (<= 768px)
+        function initAboutReadMore() {
+            const toggleBtn = document.getElementById('aboutToggleBtn');
+            const moreText = document.getElementById('aboutMoreText');
+            if (!toggleBtn || !moreText) return;
+
+            const labelSpan = toggleBtn.querySelector('span');
+
+            toggleBtn.addEventListener('click', () => {
+                const isExpanded = moreText.classList.toggle('expanded');
+                toggleBtn.classList.toggle('expanded', isExpanded);
+                toggleBtn.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+
+                // Use exact scrollHeight for smooth, proportional open/close timing
+                if (isExpanded) {
+                    moreText.style.maxHeight = `${moreText.scrollHeight}px`;
+                } else {
+                    moreText.style.maxHeight = '0px';
+                }
+
+                if (labelSpan) {
+                    labelSpan.textContent = isExpanded ? 'Mostrar menos' : 'Saiba mais';
+                }
+            });
+
+            window.addEventListener('resize', () => {
+                if (moreText.classList.contains('expanded') && window.innerWidth <= 768) {
+                    moreText.style.maxHeight = `${moreText.scrollHeight}px`;
+                }
+            });
+        }
+
+        initAboutReadMore();
     </script>
 </body>
 
