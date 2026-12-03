@@ -43,14 +43,15 @@
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Nunito:wght@300;400;600;700&display=swap"
         rel="stylesheet">
 
-    <!-- Preload LCP Image -->
-    <link rel="preload" as="image" href="images/hero-bg2.jpg" fetchpriority="high">
+    <!-- Preload LCP Image (Art Direction: Desktop Landscape vs Mobile Portrait) -->
+    <link rel="preload" as="image" href="images/hero-bg2.jpg" media="(min-width: 769px)" fetchpriority="high">
+    <link rel="preload" as="image" href="images/giu2.png" media="(max-width: 768px)" fetchpriority="high">
 
     <!-- Font Awesome -->
     <link href="css/font-awesome.min.css" rel="stylesheet" />
 
     <!-- Custom Styles -->
-    <link href="css/style.css?v=20261130-3" rel="stylesheet" />
+    <link href="css/style.css?v=20261203-1" rel="stylesheet" />
 
     <!-- Google Tag (Original) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1Z4XPC4R22"></script>
@@ -179,8 +180,11 @@
     </nav>
 
     <!-- Principal -->
-    <header class="hero">
-        <img src="images/hero-bg2.jpg" alt="Nutricionista Giulia Celli" class="hero-bg" fetchpriority="high">
+    <header class="hero hero-mobile-portrait">
+        <picture class="hero-bg-picture">
+            <source media="(max-width: 768px)" srcset="images/giu2.png">
+            <img src="images/hero-bg2.jpg" alt="Nutricionista Giulia Celli" class="hero-bg" fetchpriority="high">
+        </picture>
         <div class="hero-content">
             <div class="hero-carousel" id="heroCarousel">
                 <div class="hero-slide active">
@@ -378,7 +382,7 @@
                             <a href="nutricionista-brasileiros-no-exterior.html" class="plan-badge-exterior" title="Clique para ver o guia completo de atendimento no exterior">
                                 <i class="fa fa-globe"></i> Brasil &amp; Exterior
                             </a>
-                            <img src="images/giu-presencial.jpg" alt="Consulta Online" loading="lazy">
+                            <img src="images/giu-presencial.jpg?v=20261203-1" alt="Consulta Online" width="1200" height="800" loading="eager" decoding="async" fetchpriority="low">
                         </div>
                         <div class="plan-content">
                             <div class="plan-header">
@@ -411,7 +415,7 @@
                             <span class="plan-badge-location">
                                 <i class="fa fa-map-marker"></i> Sorocaba / SP
                             </span>
-                            <img src="images/giu-computador.jpg" alt="Consulta Presencial" loading="lazy">
+                            <img src="images/giu-computador.jpg?v=20261203-1" alt="Consulta Presencial" width="1200" height="765" loading="eager" decoding="async" fetchpriority="low">
                         </div>
                         <div class="plan-content">
                             <div class="plan-header">
@@ -444,7 +448,7 @@
                             <span class="plan-badge-location">
                                 <i class="fa fa-briefcase"></i> Empresas &amp; Eventos
                             </span>
-                            <img src="images/giu-servicos.jpg" alt="Outros Serviços" loading="lazy">
+                            <img src="images/giu-servicos.jpg?v=20261203-1" alt="Outros Serviços" width="1200" height="800" loading="eager" decoding="async" fetchpriority="low">
                         </div>
                         <div class="plan-content">
                             <div class="plan-header">
@@ -1220,6 +1224,39 @@
             const tabButtons = Array.from(tabsContainer.querySelectorAll('.plan-tab-btn'));
             const planCards = Array.from(plansGrid.querySelectorAll('.plan-card'));
             if (!tabButtons.length || !planCards.length) return;
+
+            // Pre-decode all plan images in memory so switching mobile tabs never flashes an empty background
+            const planImages = Array.from(plansGrid.querySelectorAll('.plan-img img'));
+            let preDecoded = false;
+            const warmPlanImages = () => {
+                if (preDecoded) return;
+                preDecoded = true;
+
+                planImages.forEach((img) => {
+                    if (!img.complete) {
+                        const preload = new Image();
+                        preload.src = img.currentSrc || img.src;
+                        if (typeof preload.decode === 'function') {
+                            preload.decode().catch(() => {});
+                        }
+                    } else if (typeof img.decode === 'function') {
+                        img.decode().catch(() => {});
+                    }
+                });
+            };
+
+            const plansSection = document.getElementById('plans');
+            if (plansSection && 'IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    if (entries.some((entry) => entry.isIntersecting)) {
+                        warmPlanImages();
+                        observer.disconnect();
+                    }
+                }, { rootMargin: '500px 0px' });
+                observer.observe(plansSection);
+            }
+
+            window.addEventListener('load', warmPlanImages, { once: true });
 
             tabButtons.forEach((btn) => {
                 btn.addEventListener('click', () => {
