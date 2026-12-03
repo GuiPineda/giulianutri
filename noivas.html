@@ -25,13 +25,17 @@
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Nunito:wght@300;400;600;700&display=swap"
         rel="stylesheet">
 
+    <!-- Preload LCP Image (Art Direction: Desktop Landscape vs Mobile Portrait) -->
+    <link rel="preload" as="image" href="images/hero-bg2.jpg" media="(min-width: 769px)" fetchpriority="high">
+    <link rel="preload" as="image" href="images/giu2.png" media="(max-width: 768px)" fetchpriority="high">
+
     <!-- Font Awesome -->
     <link href="css/font-awesome.min.css" rel="stylesheet" />
 
     <!-- Custom Styles -->
-    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/style.css?v=20261203-1" rel="stylesheet" />
 
-    <link href="css/noivas.css" rel="stylesheet" />
+    <link href="css/noivas.css?v=20261203-1" rel="stylesheet" />
 
     <!-- Google Tag -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1Z4XPC4R22"></script>
@@ -70,8 +74,11 @@
     </nav>
 
     <!-- Header / Hero -->
-    <header class="hero">
-        <img src="images/hero-bg2.jpg" alt="Noiva Leve" class="hero-bg">
+    <header class="hero hero-mobile-portrait">
+        <picture class="hero-bg-picture">
+            <source media="(max-width: 768px)" srcset="images/giu2.png">
+            <img src="images/hero-bg2.jpg" alt="Noiva Leve" class="hero-bg" fetchpriority="high">
+        </picture>
         <div class="hero-content">
             <h1>Método <span style="color: var(--primary-color);">LEVE</span></h1>
             <p>Leveza, resultado e autoestima para o seu grande dia.</p>

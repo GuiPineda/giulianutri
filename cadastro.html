@@ -21,11 +21,15 @@
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Nunito:wght@300;400;600;700&display=swap"
         rel="stylesheet">
 
+    <!-- Preload LCP Image (Art Direction: Desktop Landscape vs Mobile Portrait) -->
+    <link rel="preload" as="image" href="images/hero-bg2.jpg" media="(min-width: 769px)" fetchpriority="high">
+    <link rel="preload" as="image" href="images/giu2.png" media="(max-width: 768px)" fetchpriority="high">
+
     <!-- Font Awesome -->
     <link href="css/font-awesome.min.css" rel="stylesheet" />
 
     <!-- Custom Styles -->
-    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/style.css?v=20261203-1" rel="stylesheet" />
 
     <!-- Google Tag -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1Z4XPC4R22"></script>
@@ -63,8 +67,11 @@
     </nav>
 
     <!-- Hero (Padrão Index) -->
-    <header class="hero">
-        <img src="images/hero-bg2.jpg" alt="Nutricionista Giulia Celli" class="hero-bg" fetchpriority="high">
+    <header class="hero hero-mobile-portrait">
+        <picture class="hero-bg-picture">
+            <source media="(max-width: 768px)" srcset="images/giu2.png">
+            <img src="images/hero-bg2.jpg" alt="Nutricionista Giulia Celli" class="hero-bg" fetchpriority="high">
+        </picture>
         <div class="hero-content">
             <div class="hero-carousel" id="heroCarousel">
                 <div class="hero-slide active">
